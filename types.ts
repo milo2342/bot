@@ -1,19 +1,22 @@
 import type {
-  AutocompleteInteraction,
   ChatInputCommandInteraction,
+  Client,
+  Collection,
   SlashCommandBuilder,
   SlashCommandOptionsOnlyBuilder,
   SlashCommandSubcommandsOnlyBuilder,
 } from "discord.js";
 
-export type SlashBuilder =
-  | SlashCommandBuilder
-  | SlashCommandOptionsOnlyBuilder
-  | SlashCommandSubcommandsOnlyBuilder;
-
-export interface BotCommand {
-  data: SlashBuilder;
-  requiresAccess: boolean;
+export interface Command {
+  data:
+    | SlashCommandBuilder
+    | SlashCommandOptionsOnlyBuilder
+    | SlashCommandSubcommandsOnlyBuilder
+    | Omit<SlashCommandBuilder, "addSubcommand" | "addSubcommandGroup">;
+  category: string;
   execute: (interaction: ChatInputCommandInteraction) => Promise<void>;
-  autocomplete?: (interaction: AutocompleteInteraction) => Promise<void>;
+}
+
+export interface BotClient extends Client {
+  commands: Collection<string, Command>;
 }
